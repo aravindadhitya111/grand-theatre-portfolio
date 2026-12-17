@@ -1,67 +1,48 @@
-(() => {
-  'use strict';
-  document.documentElement.classList.add('js-ready');
-  const menuButton = document.getElementById('menu-button');
-  const menu = document.getElementById('site-menu');
-  const header = document.getElementById('site-header');
-  const progress = document.querySelector('.scroll-progress');
-  const overture = document.getElementById('overture');
-  const year = document.getElementById('year');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  function toggleMenu(open) {
-    if (!menu || !menuButton) return;
-    menu.classList.toggle('is-open', open);
-    menu.inert = !open;
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close the programme' : 'Open the programme');
-    document.body.classList.toggle('menu-open', open);
-    if (open) menu.querySelector('a')?.focus();
-    else menuButton.focus({ preventScroll: true });
+const menu = document.querySelector('nav')
+const toggle = document.querySelector('#toggle')
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', open)
+  toggle.textContent = open ? 'Close' : 'Menu'
+  menu.classList.toggle('open', open)
+}
+document.addEventListener('click', event => {
+  setMenu(event.target === toggle && !menu.classList.contains('open'))
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false)
+    toggle.focus()
   }
-  menuButton?.addEventListener('click', () => toggleMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
-  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu?.classList.contains('is-open')) toggleMenu(false);
-    if (event.key === 'Tab' && menu?.classList.contains('is-open')) {
-      const focusables = [menuButton, ...menu.querySelectorAll('a')];
-      const index = focusables.indexOf(document.activeElement);
-      if (event.shiftKey && index === 0) { event.preventDefault(); focusables.at(-1).focus(); }
-      else if (!event.shiftKey && index === focusables.length - 1) { event.preventDefault(); menuButton.focus(); }
-    }
-  });
+})
+const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'})
+function tick(){ document.querySelector('time').textContent = clock.format(new Date()) }
+tick()
+setInterval(tick,10000)
 
-  function onScroll() {
-    header?.classList.toggle('scrolled', window.scrollY > 24);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = max > 0 ? (window.scrollY / max * 100).toFixed(2) + '%' : '0%';
-    }
+const strip = document.querySelector('.strip')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+document.querySelectorAll('.controls button').forEach((button,index) => {
+  button.onclick = () => {
+    const max = strip.scrollWidth - strip.clientWidth
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft
+    let left = strip.scrollLeft + (index ? step : -step)
+    if(index && strip.scrollLeft >= max-2) left=0
+    if(!index && strip.scrollLeft <= 2) left=max
+    strip.scrollTo({left, behavior:reduced.matches?'instant':'smooth'})
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  onScroll();
-
-  const reveals = [...document.querySelectorAll('[data-reveal], .reveal')];
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(el => el.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
-    reveals.forEach(el => observer.observe(el));
+})
+document.querySelectorAll('.art').forEach(art => {
+  const link = art.querySelector('a')
+  if(link) art.onclick = event => { if(!event.target.closest('a')) link.click() }
+})
+document.querySelectorAll('img[loading]').forEach(img => {
+  img.onerror = () => img.remove()
+  if(img.complete && !img.naturalWidth) img.remove()
+})
+const observer = new IntersectionObserver(entries => {
+  for(const entry of entries) if(entry.isIntersecting){
+    if(!reduced.matches) entry.target.style.animation='rise .65s both'
+    observer.unobserve(entry.target)
   }
-
-  if (overture) {
-    if (reduceMotion) overture.remove();
-    else overture.addEventListener('animationend', event => {
-      if (event.animationName === 'open-right') overture.classList.add('finished');
-    });
-  }
-})();
+})
+document.querySelectorAll('h2, #marketing article, .paper').forEach(el => observer.observe(el))
