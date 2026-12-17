@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  document.documentElement.classList.add('js-ready');
   const menuButton = document.getElementById('menu-button');
   const menu = document.getElementById('site-menu');
   const header = document.getElementById('site-header');
