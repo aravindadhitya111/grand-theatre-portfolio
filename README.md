@@ -1,56 +1,47 @@
-# The Grand Theatre
+# Aravind Adhitya — Portfolio
 
-**Aravind Adhitya — a story told in two acts.**
+A modern editorial portfolio covering filmmaking, creative writing and digital content strategy.
 
-A cinematic, classic and editorial portfolio shaped like an evening at the theatre.
+## Design direction
 
-## The performance
+The theatre remains a quiet organising reference: a curated sequence of work, not a literal theatrical experience. The design prioritises clarity, striking scale, clean grids, generous space and original project imagery.
 
-- **The Entrance** — theatrical curtain opening and introduction.
-- **The Programme** — choose between the two acts.
-- **The Prologue** — creative identity and background.
-- **Act I: The Art of Storytelling** — filmmaking, short films and showreel.
-- **Intermission** — the connection between stories and audiences.
-- **Act II: The Art of Influence** — digital content, strategy and professional work.
-- **The Library** — film analysis, scripts and creative writing.
-- **Behind the Curtain** — experience, education and tools.
-- **The Final Bow** — contact links.
+- Typography: Manrope, using confident oversized headlines and compact editorial labels.
+- Core colours: warm ivory `#f3f1ec`, charcoal `#191a19`, restrained burgundy `#692c37`.
+- Navigation: Film, Digital, Writing, About, Contact.
+- Motion: light scroll reveals, responsive interactions and a subtle progress line, with reduced motion support.
 
-## View locally
+## Structure
 
-Open `index.html` in a browser. The site uses plain HTML, CSS and JavaScript with no build system or dependencies beyond optional Google Fonts. For local development, a static file server such as VS Code Live Server is convenient.
-
-## Publish with GitHub Pages
-
-1. Open this repository's **Settings** tab.
-2. Select **Pages** in the sidebar.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose **main** and **/(root)**, then save.
-5. The expected address is [aravindadhitya111.github.io/grand-theatre-portfolio/](https://aravindadhitya111.github.io/grand-theatre-portfolio/) once Pages has finished deploying. Publishing is not enabled by these source code commits alone.
-
-## Assets and content
-
-Project posters, portraits, downloadable writing samples, showreel links and films currently refer back to media and viewing URLs from [the original JournoPortfolio](https://aadhi.journoportfolio.com/). External availability and Google Drive public sharing permissions should be checked before announcing the site publicly.
-
-Marketing experience is presented as work summaries; case studies can be expanded after approved campaign images and further supporting details are added. Confidential client and campaign materials should not be published.
-
-## Design
-
-- Stage black: `#14120f`
-- Warm ivory: `#f3efe6`
-- Velvet burgundy: `#591d2b`
-- Antique gold: `#b49a67`
-- Elegant serif display type, modern sans serif detail typography
-- Accessible navigation, responsive layouts and reduced motion support
+- Introductory hero
+- Work index
+- About / introduction
+- Filmmaking and original film links
+- Digital marketing and campaign experience
+- Creative writing and analysis documents
+- Experience, education and skills
+- Contact
 
 ## Files
 
-- `index.html` — content and semantic structure
-- `styles.css` — visual direction and responsive styling
-- `script.js` — curtain reveal, mobile programme and scroll interactions
+- `index.html`: content and document metadata
+- `styles.css`: all design and responsive styling
+- `script.js`: mobile navigation, scroll progress and reveals
 
-## Next refinements
+The site uses plain HTML, CSS and JavaScript. No build step is required.
 
-Replace remote assets with curated original images when licensed and available, verify film link sharing settings, attach an up-to-date CV, consider adding direct email/LinkedIn contact links, and test the deployed site on mobile.
+## Publishing
+
+In repository Settings > Pages, use **Deploy from a branch**, select `main` and `/(root)`.
+
+Expected Pages URL when deployment is enabled: https://aravindadhitya111.github.io/grand-theatre-portfolio/
+
+If you rename the repository, the project Pages URL also changes. Update saved links and check deployment after the rename. For a shorter URL without the repository suffix, consider a custom domain or a user Pages repository named `aravindadhitya111.github.io`.
+
+## Content notes
+
+Photos, posters, PDFs and film links reference the original source at https://aadhi.journoportfolio.com. Media links and sharing permissions should be verified before sending this to recruiters. Confidential campaign material is intentionally excluded.
+
+This is an evolving site; add approved visual samples, individual project narratives and a current downloadable CV as they become available.
 
 © Aravind Adhitya.
