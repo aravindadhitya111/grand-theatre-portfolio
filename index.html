@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14120f">
-  <meta name="description" content="Aravind Adhitya — filmmaker, writer and content strategist. A story told in two acts: filmmaking and digital marketing.">
+  <meta name="description" content="Aravind Adhitya — filmmaker, writer and content strategist. Film, writing and digital strategy.">
   <meta property="og:title" content="Aravind Adhitya | The Grand Theatre">
-  <meta property="og:description" content="A story told in two acts. Films, writing, content strategy and creative work.">
+  <meta property="og:description" content="Films, creative writing and digital marketing by Aravind Adhitya.">
   <meta property="og:type" content="website">
-  <title>Aravind Adhitya — The Grand Theatre</title>
+  <title>Aravind Adhitya — Film, Content & Strategy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
@@ -20,106 +20,59 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="overture" id="overture" aria-hidden="true">
-    <div class="overture__left"></div><div class="overture__right"></div>
-    <div class="overture__mark"><span>THE GRAND THEATRE</span><small>AN ARAVIND ADHITYA PRODUCTION</small></div>
-  </div>
-
   <header class="site-header" id="site-header">
-    <a class="brand" href="#entrance" aria-label="Aravind Adhitya, back to entrance">AA<span class="brand__star">✦</span></a>
-    <a href="#programme" class="header-edition">THE GRAND THEATRE <span> / </span> EST. MMXXVI</a>
-    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Open the programme">
-      <span class="menu-label">THE PROGRAMME</span><span class="menu-lines"><i></i><i></i></span>
-    </button>
+    <a class="brand" href="#entrance" aria-label="Aravind Adhitya, home">AA<span class="brand__star">.</span></a>
+    <a href="#entrance" class="header-edition">ARAVIND ADHITYA <span>/</span> PORTFOLIO</a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#films">FILM</a><a href="#marketing">DIGITAL</a><a href="#library">WRITING</a><a href="#backstage">ABOUT</a><a href="#final-bow">CONTACT ↗</a>
+    </nav>
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span class="menu-label">MENU</span><span class="menu-lines"><i></i><i></i></span></button>
   </header>
-
-  <nav class="site-menu" id="site-menu" aria-label="Main navigation" inert>
-    <div class="menu-inner">
-      <p class="eyebrow">THE EVENING'S PROGRAMME</p>
-      <a href="#prologue"><span>01</span> Prologue</a>
-      <a href="#act-one"><span>02</span> Act I — Film</a>
-      <a href="#act-two"><span>03</span> Act II — Strategy</a>
-      <a href="#library"><span>04</span> The Library</a>
-      <a href="#backstage"><span>05</span> Backstage</a>
-      <a href="#final-bow"><span>06</span> Final Bow</a>
-      <p class="menu-footnote">CREATIVITY, COMPOSED WITH INTENTION.</p>
+  <nav class="site-menu" id="site-menu" aria-label="Mobile navigation" inert>
+    <div class="menu-inner"><p class="eyebrow">CONTENTS</p>
+      <a href="#films"><span>01</span> Film</a><a href="#marketing"><span>02</span> Digital</a><a href="#library"><span>03</span> Writing</a><a href="#backstage"><span>04</span> About</a><a href="#final-bow"><span>05</span> Contact</a>
     </div>
   </nav>
 
   <main id="main">
     <section class="hero" id="entrance" aria-labelledby="hero-title">
-      <div class="arch arch--outer" aria-hidden="true"></div>
-      <div class="arch arch--inner" aria-hidden="true"></div>
-      <div class="hero__ambient" aria-hidden="true"></div>
-      <div class="hero__side hero__side--left">THE HOUSE IS OPEN &nbsp; • &nbsp; PARIS, FRANCE</div>
-      <div class="hero__side hero__side--right">A PERSONAL CREATIVE PORTFOLIO &nbsp; • &nbsp; 2026</div>
+      <div class="hero__topline"><span>PORTFOLIO / 2026</span><span>PARIS · CHENNAI</span></div>
       <div class="hero__content">
-        <p class="eyebrow hero__eyebrow reveal">LADIES & GENTLEMEN, PRESENTING</p>
-        <h1 id="hero-title" class="hero__title reveal"><span>Aravind</span><span>Adhitya<span class="hero__period">.</span></span></h1>
-        <div class="hero__divider reveal"><span>✦</span></div>
-        <p class="hero__subtitle reveal">A story told in <em>two acts.</em></p>
-        <p class="hero__descriptor reveal">FILMMAKER <b>·</b> WRITER <b>·</b> CONTENT STRATEGIST</p>
+        <p class="eyebrow hero__eyebrow">FILMMAKER / WRITER / CONTENT STRATEGIST</p>
+        <h1 id="hero-title" class="hero__title"><span>ARAVIND</span><span>ADHITYA<span class="hero__period">.</span></span></h1>
+        <div class="hero__bottom"><p>Film. Content. Strategy.<br><strong>Made to connect.</strong></p><a class="hero__enter" href="#films">EXPLORE THE WORK <span>↘</span></a></div>
       </div>
-      <a href="#prologue" class="hero__enter" aria-label="Scroll to prologue"><span>LET THE CURTAIN RISE</span><span class="down-arrow">↓</span></a>
-      <div class="hero__footer"><span>01 / 06</span><span>SCROLL TO BEGIN THE PERFORMANCE</span><span>✦</span></div>
+      <div class="hero__footer"><span>01 / SELECTED WORK</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
     <section class="programme cream-section section-pad" id="programme" aria-labelledby="programme-title">
-      <div class="section-topline"><span>THE GRAND THEATRE</span><span>OFFICIAL PROGRAMME</span></div>
-      <div class="programme__heading" data-reveal>
-        <p class="eyebrow dark-eyebrow">YOUR SEAT AWAITS</p>
-        <h2 class="editorial-heading" id="programme-title">Tonight's <em>programme.</em></h2>
-        <p class="programme__intro">Not one career in two directions. One creative instinct, expressed in different forms.</p>
-      </div>
+      <div class="section-topline"><span>INDEX / 00</span><span>SELECT A DISCIPLINE</span></div>
+      <div class="programme__heading" data-reveal><h2 class="editorial-heading" id="programme-title">A practice across <span>two fields.</span></h2>
+      <p class="programme__intro">I make films, write stories and build digital content. Different formats, one approach: understand the audience and make the idea count.</p></div>
       <div class="programme__acts">
-        <a href="#act-one" class="programme__act" data-reveal>
-          <div class="programme__act-numeral">I</div>
-          <div class="programme__act-text"><span class="eyebrow">ACT ONE · THE CREATIVE LENS</span><h3>The Art of <em>Storytelling</em></h3><p>Films, words, characters and the emotions between them.</p></div>
-          <span class="programme__arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="#act-two" class="programme__act" data-reveal>
-          <div class="programme__act-numeral">II</div>
-          <div class="programme__act-text"><span class="eyebrow">ACT TWO · THE STRATEGIC LENS</span><h3>The Art of <em>Influence</em></h3><p>Ideas, campaigns, audiences and the stories that move them.</p></div>
-          <span class="programme__arrow" aria-hidden="true">↗</span>
-        </a>
+        <a href="#films" class="programme__act" data-reveal><div class="programme__act-numeral">01</div><div class="programme__act-text"><span class="eyebrow">DIRECTION / WRITING / FILM</span><h3>Filmmaking</h3><p>Short films, documentaries and visual storytelling.</p></div><span class="programme__arrow">↗</span></a>
+        <a href="#marketing" class="programme__act" data-reveal><div class="programme__act-numeral">02</div><div class="programme__act-text"><span class="eyebrow">CONTENT / CAMPAIGNS / GROWTH</span><h3>Digital strategy</h3><p>Creative production, social media and audience growth.</p></div><span class="programme__arrow">↗</span></a>
       </div>
-      <div class="programme__footer"><span>WRITTEN, DIRECTED & CURATED BY ARAVIND ADHITYA</span><span>ADMIT ONE ✳</span></div>
     </section>
 
     <section class="prologue section-pad" id="prologue" aria-labelledby="prologue-title">
-      <div class="section-kicker" data-reveal><span>SCENE 01</span><span class="section-line"></span><span>THE PROLOGUE</span></div>
+      <div class="section-topline"><span>INTRODUCTION</span><span>THE PERSON BEHIND THE WORK</span></div>
       <div class="prologue__layout">
-        <div class="prologue__copy" data-reveal>
-          <h2 class="display-heading" id="prologue-title">Every great story begins with a <em>different</em> perspective.</h2>
-          <p>I'm Aravind Adhitya. I began with an engineering degree, followed my fascination with cinema and writing, and found another way to tell stories through content and digital strategy.</p>
-          <p>From directing short films to developing content for digital audiences, my work has always been about understanding people, finding the right perspective and making an idea resonate.</p>
-          <a class="text-link" href="#backstage">GET TO KNOW THE PERSON BEHIND THE SCENES <span>↗</span></a>
-        </div>
-        <div class="prologue__portrait" data-reveal>
-          <img loading="lazy" src="https://media.journoportfolio.com/users/400810/images/profiles/dfbe7c17-9849-44b1-9960-3cd9a7e88d49.jpg" alt="Portrait of Aravind Adhitya" onerror="this.parentElement.classList.add('image-unavailable');this.hidden=true">
-          <div class="portrait-fallback" aria-hidden="true">AA</div>
-          <span class="prologue__photo-caption">THE PERSON BEHIND THE WORK</span>
-        </div>
+        <div class="prologue__copy" data-reveal><p class="eyebrow">ABOUT</p><h2 class="display-heading" id="prologue-title">I work where <span>story meets audience.</span></h2>
+          <p>I'm Aravind. I started in engineering, studied filmmaking and went on to work in content marketing and digital strategy.</p>
+          <p>What carries across is a curiosity about people: what they notice, what they remember and what makes something worth sharing.</p>
+          <a class="text-link" href="#backstage">MORE ABOUT ME <span>↗</span></a></div>
+        <div class="prologue__portrait" data-reveal><img loading="lazy" src="https://media.journoportfolio.com/users/400810/images/profiles/dfbe7c17-9849-44b1-9960-3cd9a7e88d49.jpg" alt="Portrait of Aravind Adhitya" onerror="this.parentElement.classList.add('image-unavailable');this.hidden=true"><div class="portrait-fallback" aria-hidden="true">AA</div><span class="prologue__photo-caption">ARAVIND ADHITYA</span></div>
       </div>
     </section>
 
-    <section class="act-heading" id="act-one" aria-labelledby="act-one-title">
-      <div class="act-heading__backdrop act-heading__backdrop--film"></div>
-      <div class="act-heading__inner" data-reveal>
-        <p class="eyebrow">THE CURTAIN RISES ON</p>
-        <p class="act-heading__number">ACT I</p>
-        <h2 id="act-one-title">The Art of<br><em>Storytelling.</em></h2>
-        <p>Scenes imagined. Characters observed. Emotions made visible.</p>
-        <span class="fine-rule"></span>
-        <span class="act-heading__note">FILMMAKING · DIRECTION · WRITING</span>
-      </div>
-    </section>
+    <section class="act-heading" id="act-one" aria-labelledby="act-one-title"><div class="act-heading__inner" data-reveal><div class="section-topline"><span>SELECTED WORK / 01</span><span>FILM</span></div><h2 id="act-one-title">Behind the <span>camera.</span></h2><p>Direction, writing, observation. Films built around people and the details that reveal them.</p></div></section>
 
     <section class="films cream-section section-pad" id="films" aria-labelledby="films-title">
-      <div class="section-topline"><span>ACT I / SELECTED WORK</span><span>THE FILM COLLECTION</span></div>
+      <div class="section-topline"><span>FILM / SELECTED WORK</span><span>PROJECTS / 01—06</span></div>
       <div class="section-intro" data-reveal>
-        <h2 class="editorial-heading" id="films-title">On the <em>screen.</em></h2>
-        <p>Short films, experiments in form and visual storytelling. Select a film to watch the original work.</p>
+        <h2 class="editorial-heading" id="films-title">Selected <em>films.</em></h2>
+        <p>Short films, documentaries and experiments in visual storytelling. Open a project to view the original work.</p>
       </div>
       <div class="film-grid">
         <article class="film-card film-card--lead" data-reveal>
@@ -152,7 +105,7 @@
         <article class="film-card" data-reveal>
           <div class="film-card__visual film-card__visual--unavailable">
             <img loading="lazy" src="https://media.journoportfolio.com/users/400810/images/3bd4037d-8c3c-495f-af20-35aba861a47c.png" alt="Buckets film artwork">
-            <span class="film-card__overlay film-card__overlay--static">FESTIVAL SCREENINGS · LINK UNAVAILABLE</span>
+            <span class="film-card__overlay film-card__overlay--static">VIEWING LINK NOT AVAILABLE</span>
           </div>
           <div class="film-card__meta"><span>04 / LONG TAKE</span><span>MISE EN SCÈNE</span></div>
           <h3>Buckets</h3>
@@ -161,7 +114,7 @@
         <article class="film-card" data-reveal>
           <div class="film-card__visual film-card__visual--unavailable">
             <img loading="lazy" src="https://media.journoportfolio.com/users/400810/images/789765b2-8fc2-49eb-9b6c-b69a5f61ac66.jpg" alt="Whispers of Monsoon film artwork">
-            <span class="film-card__overlay film-card__overlay--static">FESTIVAL SCREENINGS · LINK UNAVAILABLE</span>
+            <span class="film-card__overlay film-card__overlay--static">VIEWING LINK NOT AVAILABLE</span>
           </div>
           <div class="film-card__meta"><span>05 / SHORT FILM</span><span>MEMORY & EMOTION</span></div>
           <h3>Whispers of Monsoon</h3>
@@ -178,46 +131,27 @@
         </article>
       </div>
       <div class="showreel-banner" data-reveal>
-        <div><p class="eyebrow">A GLIMPSE INTO THE WHOLE COLLECTION</p><h3>The <em>showreel.</em></h3></div>
+        <div><p class="eyebrow">FILM / VIDEO REEL</p><h3>The <em>showreel.</em></h3></div>
         <a class="pill-link pill-link--light" href="https://drive.google.com/file/d/18Zda6qz7_jq5C-xPJsUC2_9Rd0AFkQ7W/view?usp=drive_link" target="_blank" rel="noopener noreferrer">WATCH THE SHOWREEL <span>↗</span></a>
       </div>
     </section>
 
-    <section class="intermission" aria-labelledby="intermission-title">
-      <div class="intermission__ornament" aria-hidden="true">✦</div>
-      <div class="intermission__content" data-reveal>
-        <p class="eyebrow">AN INTERMISSION</p>
-        <h2 id="intermission-title">A story is only as powerful as the <em>people it reaches.</em></h2>
-        <div class="intermission__separator"><span></span> ✦ <span></span></div>
-        <p>From the emotion of a scene to the impact of an idea, the same curiosity drives both sides of my work.</p>
-        <span class="intermission__next">THE PERFORMANCE CONTINUES ↓</span>
-      </div>
-    </section>
+    <section class="intermission" aria-labelledby="intermission-title"><div class="intermission__content" data-reveal><span class="eyebrow">THE CONNECTION</span><h2 id="intermission-title">A good story needs <span>someone to reach.</span></h2><p>That is the link between the films I make and the digital work I do.</p></div></section>
 
-    <section class="act-heading act-heading--two" id="act-two" aria-labelledby="act-two-title">
-      <div class="act-heading__backdrop act-heading__backdrop--marketing"></div>
-      <div class="act-heading__inner" data-reveal>
-        <p class="eyebrow">THE SECOND HALF BEGINS</p>
-        <p class="act-heading__number">ACT II</p>
-        <h2 id="act-two-title">The Art of<br><em>Influence.</em></h2>
-        <p>Creative instincts meet audience insight, strategy and measurable results.</p>
-        <span class="fine-rule"></span>
-        <span class="act-heading__note">CONTENT · CAMPAIGNS · DIGITAL STRATEGY</span>
-      </div>
-    </section>
+    <section class="act-heading act-heading--two" id="act-two" aria-labelledby="act-two-title"><div class="act-heading__inner" data-reveal><div class="section-topline"><span>SELECTED WORK / 02</span><span>DIGITAL</span></div><h2 id="act-two-title">Built for <span>the audience.</span></h2><p>Content production, editorial thinking and digital strategy backed by real results.</p></div></section>
 
     <section class="strategy cream-section section-pad" id="marketing" aria-labelledby="marketing-title">
-      <div class="section-topline"><span>ACT II / SELECTED EXPERIENCE</span><span>FROM IDEA TO IMPACT</span></div>
+      <div class="section-topline"><span>DIGITAL / SELECTED WORK</span><span>WORK / EXPERIENCE</span></div>
       <div class="section-intro" data-reveal>
-        <h2 class="editorial-heading" id="marketing-title">Beyond the <em>frame.</em></h2>
-        <p>Stories built for real audiences. Content developed for real platforms. Strategy informed by what performs.</p>
+        <h2 class="editorial-heading" id="marketing-title">Digital <em>work.</em></h2>
+        <p>From making the content to planning its distribution and measuring what works.</p>
       </div>
       <article class="case-study case-study--orocorp" data-reveal>
         <div class="case-study__top"><span>FEATURED CASE STUDY / 01</span><span>CONTENT MARKETING</span></div>
         <div class="case-study__layout">
           <div class="case-study__main">
             <p class="eyebrow">OROCORP TECHNOLOGIES · NOV 2024 — NOV 2025</p>
-            <h3>Giving ideas a <em>larger audience.</em></h3>
+            <h3>Content that <em>grew audiences.</em></h3>
             <p>Created and coordinated social content across Instagram, YouTube and Facebook, bringing together short form videos, audience relevant ideas and performance focused storytelling.</p>
             <div class="case-study__tags"><span>CONTENT STRATEGY</span><span>SOCIAL VIDEO</span><span>CREATIVE PRODUCTION</span></div>
           </div>
@@ -234,7 +168,7 @@
         <div class="case-study__layout">
           <div class="case-study__main">
             <p class="eyebrow">VARAHE ANALYTICS · 2026</p>
-            <h3>Creativity under <em>pressure.</em></h3>
+            <h3>Creative work at <em>campaign pace.</em></h3>
             <p>Coordinated video editors, designers and social media executives in a fast paced campaign environment. Developed content narratives, planned production and supported daily publication across digital platforms.</p>
             <div class="case-study__tags"><span>TEAM COORDINATION</span><span>CONTENT OPERATIONS</span><span>CREATIVE STRATEGY</span></div>
           </div>
@@ -245,10 +179,10 @@
     </section>
 
     <section class="library section-pad" id="library" aria-labelledby="library-title">
-      <div class="section-topline"><span>THE LIBRARY</span><span>WORDS FROM THE WRITING DESK</span></div>
+      <div class="section-topline"><span>WRITING</span><span>SELECTED TEXTS</span></div>
       <div class="section-intro section-intro--library" data-reveal>
-        <h2 class="editorial-heading" id="library-title">Between the <em>lines.</em></h2>
-        <p>Before anything is seen, it is often written. Film analysis, fiction and fragments of imagined lives.</p>
+        <h2 class="editorial-heading" id="library-title">Selected <em>writing.</em></h2>
+        <p>Scripts, fiction and film analysis. A selection of my writing beyond the screen.</p>
       </div>
       <div class="writing-list">
         <a href="https://media.journoportfolio.com/users/400810/uploads/597a1f65-f19b-45dc-a2e7-ce3598725da2.pdf" target="_blank" rel="noopener noreferrer" class="writing-item" data-reveal><span class="writing-item__num">01</span><span class="writing-item__title">Eight and a Half <small>FILM NARRATIVE ANALYSIS</small></span><span class="writing-item__arrow">↗</span></a>
@@ -261,11 +195,11 @@
     </section>
 
     <section class="backstage cream-section section-pad" id="backstage" aria-labelledby="backstage-title">
-      <div class="section-topline"><span>THE ARTIST'S JOURNEY</span><span>BEHIND THE CURTAIN</span></div>
+      <div class="section-topline"><span>EXPERIENCE / EDUCATION</span><span>ABOUT</span></div>
       <div class="backstage__layout">
         <div class="backstage__intro" data-reveal>
-          <p class="eyebrow dark-eyebrow">THE MAKING OF</p>
-          <h2 class="editorial-heading" id="backstage-title">An unlikely <em>script.</em></h2>
+          <p class="eyebrow dark-eyebrow">BACKGROUND</p>
+          <h2 class="editorial-heading" id="backstage-title">The <em>journey.</em></h2>
           <p>My path didn't follow a single genre. It moved through engineering, independent filmmaking, content marketing and digital strategy. Each chapter brought a new way to think, observe and create.</p>
           <a href="https://aadhi.journoportfolio.com/" target="_blank" rel="noopener noreferrer" class="text-link text-link--dark">EXPLORE MY ORIGINAL ARCHIVE <span>↗</span></a>
         </div>
@@ -277,21 +211,21 @@
           <div class="timeline__item"><span>2015 — 2019</span><div><h3>Electronics & Communication</h3><p>Bachelor of Engineering</p></div></div>
         </div>
       </div>
-      <div class="backstage__tools" data-reveal><span>AT THE WORKBENCH</span><p>Visual storytelling &nbsp;·&nbsp; Video editing &nbsp;·&nbsp; Content strategy &nbsp;·&nbsp; Social media &nbsp;·&nbsp; SEO &nbsp;·&nbsp; GA4 &nbsp;·&nbsp; Canva &nbsp;·&nbsp; Premiere Pro &nbsp;·&nbsp; CapCut &nbsp;·&nbsp; Meta Business Suite</p></div>
+      <div class="backstage__tools" data-reveal><span>TOOLS & SKILLS</span><p>Visual storytelling &nbsp;·&nbsp; Video editing &nbsp;·&nbsp; Content strategy &nbsp;·&nbsp; Social media &nbsp;·&nbsp; SEO &nbsp;·&nbsp; GA4 &nbsp;·&nbsp; Canva &nbsp;·&nbsp; Premiere Pro &nbsp;·&nbsp; CapCut &nbsp;·&nbsp; Meta Business Suite</p></div>
     </section>
 
     <section class="finale" id="final-bow" aria-labelledby="finale-title">
       <div class="finale__arch" aria-hidden="true"></div>
       <div class="finale__content" data-reveal>
-        <p class="eyebrow">THE FINAL BOW</p>
-        <h2 id="finale-title">The next act<br><em>awaits.</em></h2>
-        <p>If you've got a story to tell or an idea worth bringing to life, I'd love to hear it.</p>
+        <p class="eyebrow">CONTACT</p>
+        <h2 id="finale-title">Have something<br><em>in mind?</em></h2>
+        <p>I'm open to opportunities in content strategy, digital communication and creative work. Let's talk.</p>
         <div class="finale__actions">
           <a href="https://aadhi.journoportfolio.com/#contact" target="_blank" rel="noopener noreferrer" class="pill-link">GET IN TOUCH <span>↗</span></a>
           <a href="https://github.com/aravindadhitya111" target="_blank" rel="noopener noreferrer" class="pill-link pill-link--outline">GITHUB <span>↗</span></a>
         </div>
       </div>
-      <footer class="footer"><span>© <span id="year">2026</span> ARAVIND ADHITYA</span><span>CURTAIN CALL · PARIS / CHENNAI</span><a href="#entrance">BACK TO THE BEGINNING ↑</a></footer>
+      <footer class="footer"><span>© <span id="year">2026</span> ARAVIND ADHITYA</span><span>PARIS / CHENNAI</span><a href="#entrance">BACK TO TOP ↑</a></footer>
     </section>
   </main>
 </body>
