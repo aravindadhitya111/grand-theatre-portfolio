@@ -1,3 +1,4 @@
+if(location.hash === "#marketing" && !document.querySelector("#marketing")) location.replace("marketing.html")
 const menu = document.querySelector('nav')
 const toggle = document.querySelector('#toggle')
 function setMenu(open) {
@@ -16,8 +17,7 @@ document.addEventListener('keydown', event => {
 })
 const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'})
 function tick(){ document.querySelector('time').textContent = clock.format(new Date()) }
-tick()
-setInterval(tick,10000)
+if(document.querySelector('time')){ tick(); setInterval(tick,10000) }
 
 const strip = document.querySelector('.strip')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -60,6 +60,7 @@ document.documentElement.onpointerleave = () => cursor.style.opacity = 0
 window.addEventListener('pointerdown',()=>cursor.classList.add('snap'))
 window.addEventListener('pointerup',()=>cursor.classList.remove('snap'))
 
+if(strip){
 const track = document.querySelector('.timeline')
 const films = [...strip.children]
 let current = -1
@@ -97,10 +98,12 @@ document.querySelectorAll('.controls button').forEach((el,i) => {
 strip.addEventListener('scroll',updateFilm,{passive:true})
 window.addEventListener('resize',updateFilm)
 updateFilm()
+}
 
 const progress = document.querySelector('.progress')
 function onScroll(){
   progress.style.transform = 'scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'
+  if(!cover) return
   if(!reduced.matches && scrollY <= innerHeight)
     cover.style.translate = '0 '+Math.max(scrollY,0)*.12+'px'
   else cover.style.translate = ''

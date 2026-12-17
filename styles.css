@@ -147,3 +147,31 @@ h1{font-size:min(18vw,13svh)}
 .hero{transform-origin:81% 42%}
 }
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.focus{display:none}}
+
+/* Shared navigation between the creative and professional portfolios */
+.paths{display:grid;grid-template-columns:1fr 1fr;padding:0 var(--pad);background:var(--ink);color:var(--light)}
+.paths a{position:relative;display:flex;align-items:center;justify-content:center;gap:1vw;padding:clamp(22px,3vw,54px) 0;color:#b9b7b0;border-bottom:1px solid #ffffff35;font-size:clamp(16px,2.4vw,48px);letter-spacing:-.045em}
+.paths a:after{content:'';position:absolute;bottom:-1px;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .4s}
+.paths a[aria-current],.paths a:hover{color:var(--light)}
+.paths a[aria-current]:after,.paths a:hover:after{transform:scaleX(1)}
+.paths svg{fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .4s}
+.paths a:hover svg{transform:rotate(-8deg)}
+.paths a[aria-current] svg{color:var(--accent)}
+.jump{margin-right:1vw;padding:12px;font-size:15px}
+.jump:hover{color:var(--accent)}
+.cross,.details{display:flex;align-items:center;justify-content:space-between}
+.cross{padding:3vw var(--pad);font-size:clamp(22px,3.8vw,78px);letter-spacing:-.05em;background:var(--ink);color:var(--light);border-bottom:1px solid #ffffff40}
+.cross span{color:var(--accent);transition:transform .4s}
+.cross:hover span{transform:translate(6px,-6px)}
+.details{margin-top:22px;font-size:clamp(18px,2.2vw,48px);letter-spacing:-.04em;gap:14px;flex-wrap:wrap}
+.details a:hover{text-decoration:underline;text-underline-offset:.2em}
+.professional header{margin:0 var(--pad)}
+.professional #marketing{padding-block:6vw}
+.professional h1{font-size:clamp(50px,10.4vw,216px);line-height:1;animation:rise .75s both}
+.professional #marketing .lead{max-width:48ch;font-size:clamp(20px,2vw,35px);margin:2em 0;letter-spacing:-.035em}
+@media(max-width:650px){
+.paths a{flex-direction:column;gap:8px;font-size:clamp(14px,4.2vw,22px)}
+.cross{padding-block:28px}
+.jump{padding:6px;font-size:13px;margin:0}
+.professional #marketing{padding-block:56px}
+}
