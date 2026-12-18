@@ -119,3 +119,43 @@ const reveal = new IntersectionObserver(entries=>{
   }
 },{threshold:.15})
 document.querySelectorAll('.stats,.timeline,#backstage img,.end').forEach(el=>reveal.observe(el))
+
+// Keep the original Drive links usable without JavaScript or with a modifier key.
+const player = document.querySelector('#player')
+if(player && typeof player.showModal === 'function'){
+  const screen = player.querySelector('.screen')
+  const title = player.querySelector('#movie')
+  const direct = player.querySelector('.external')
+  let opener
+  for(const link of document.querySelectorAll('.play, .art a')){
+    const parts = new URL(link.href).pathname.split('/')
+    if(parts[1] !== 'file' || parts[2] !== 'd' || !parts[3]) continue
+    link.setAttribute('aria-haspopup','dialog')
+    link.addEventListener('click', event => {
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      opener = link
+      title.textContent = link.closest('article')?.querySelector('h3').textContent || 'Showreel'
+      direct.href = link.href
+      const frame = document.createElement('iframe')
+      frame.title = title.textContent
+      frame.allow = 'fullscreen; picture-in-picture'
+      frame.allowFullscreen = true
+      frame.src = 'https://drive.google.com/file/d/'+parts[3]+'/preview'
+      screen.replaceChildren(frame)
+      cursor.style.opacity = 0
+      player.showModal()
+    })
+  }
+  player.querySelector('button').onclick = () => player.close()
+  player.addEventListener('click', event => {
+    if(event.target !== player) return
+    const box = player.getBoundingClientRect()
+    if(event.clientX < box.left || event.clientX > box.right ||
+       event.clientY < box.top || event.clientY > box.bottom) player.close()
+  })
+  player.addEventListener('close', () => {
+    screen.replaceChildren()
+    opener?.focus({preventScroll:true})
+  })
+}

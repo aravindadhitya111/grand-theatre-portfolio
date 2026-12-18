@@ -175,3 +175,17 @@ h1{font-size:min(18vw,13svh)}
 .jump{padding:6px;font-size:13px;margin:0}
 .professional #marketing{padding-block:56px}
 }
+
+#backstage em{border-bottom:1px solid var(--accent)}
+html:has(#player[open]){overflow:hidden}
+#player{background:#121210;color:var(--light);border:1px solid #fff3;width:min(1080px,94vw,calc((100dvh - 128px)*1.77778));padding:0;max-height:96dvh}
+#player[open]{animation:rise .3s ease-out}
+#player::backdrop{background:#080604ed;backdrop-filter:blur(8px)}
+.playerbar{display:flex;align-items:center;justify-content:space-between;padding:5px 16px}
+#movie{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.04em}
+.playerbar button{font-size:32px;width:44px;height:44px}
+.screen{aspect-ratio:16/9;background:black}
+.screen iframe{width:100%;height:100%;display:block;border:0}
+.external{display:block;width:fit-content;padding:16px;font-size:14px}
+.external:hover,.playerbar button:hover{color:var(--accent)}
+@media(max-height:400px){#player{width:92vw}.screen{height:calc(94dvh - 112px);aspect-ratio:auto}}
