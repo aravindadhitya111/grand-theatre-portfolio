@@ -95,9 +95,6 @@ function updateFilm(){
 document.querySelectorAll('.controls button').forEach((el,i) => {
   el.onclick = () => moveToFilm(current+(i?1:-1))
 })
-document.querySelector('#backstage a[href="#buckets"]').addEventListener('click', () => {
-  requestAnimationFrame(() => moveToFilm(films.indexOf(document.getElementById('buckets'))))
-})
 strip.addEventListener('scroll',updateFilm,{passive:true})
 window.addEventListener('resize',updateFilm)
 updateFilm()
@@ -130,7 +127,7 @@ if(player && typeof player.showModal === 'function'){
   const title = player.querySelector('#movie')
   const direct = player.querySelector('.external')
   let opener
-  for(const link of document.querySelectorAll('.play, .art a')){
+  for(const link of document.querySelectorAll('.play, .art a, a[data-film]')){
     const parts = new URL(link.href).pathname.split('/')
     if(parts[1] !== 'file' || parts[2] !== 'd' || !parts[3]) continue
     link.setAttribute('aria-haspopup','dialog')
@@ -138,7 +135,7 @@ if(player && typeof player.showModal === 'function'){
       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       opener = link
-      title.textContent = link.closest('article')?.querySelector('h3').textContent || 'Showreel'
+      title.textContent = link.dataset.film || link.closest('article')?.querySelector('h3').textContent || 'Showreel'
       direct.href = link.href
       const frame = document.createElement('iframe')
       frame.title = title.textContent
