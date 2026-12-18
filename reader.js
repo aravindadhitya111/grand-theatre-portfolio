@@ -25,11 +25,20 @@
     const total = pages.scrollHeight-pages.clientHeight
     get('meter').style.transform='scaleX('+(total>0?pages.scrollTop/total:1)+')'
   }
+  function illustration(index){
+    const [sky,art]=scenes[index]
+    return '<svg aria-hidden="true" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice"><rect width="900" height="220" fill="'+sky+'"/>'+art+'</svg>'
+  }
+  links.forEach((link,index)=>{
+    const preview=document.createElement('div')
+    preview.className='jacket'
+    preview.innerHTML=illustration(index)
+    link.prepend(preview)
+  })
   function show(index){
     current=index
-    const [sky,art]=scenes[index]
     const content=get('piece'+(index+1)).content.cloneNode(true)
-    content.querySelector('.plate').innerHTML='<svg viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice"><rect width="900" height="220" fill="'+sky+'"/>'+art+'</svg>'
+    content.querySelector('.plate').innerHTML=illustration(index)
     book.replaceChildren(content)
     get('source').href=links[index].href
     get('nextbook').textContent='Read next · '+links[(index+1)%links.length].querySelector('span').textContent+' →'

@@ -159,3 +159,32 @@ if(player && typeof player.showModal === 'function'){
     opener?.focus({preventScroll:true})
   })
 }
+
+// A single passing shower over the film introduction.
+const monsoon=document.getElementById('monsoon')
+if(monsoon && !reduced.matches){
+  const ns='http://www.w3.org/2000/svg'
+  const rain=document.createElementNS(ns,'svg')
+  rain.setAttribute('class','rain')
+  rain.setAttribute('aria-hidden','true')
+  rain.setAttribute('viewBox','0 0 1200 650')
+  rain.setAttribute('preserveAspectRatio','none')
+  rain.style.overflow='visible'
+  for(let i=0;i<115;i++){
+    const drop=document.createElementNS(ns,'path')
+    drop.setAttribute('d','M'+Math.random()*1200+' '+(Math.random()*950-150)+'l-2 17')
+    drop.setAttribute('stroke','#cde9d9')
+    drop.setAttribute('opacity',Math.random()*.55)
+    rain.append(drop)
+  }
+  monsoon.prepend(rain)
+  const weather=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      monsoon.classList.add('wet')
+      weather.disconnect()
+    }
+  },{threshold:.12})
+  weather.observe(monsoon)
+}
+const river=document.querySelector('.valley blockquote')
+if(river) observer.observe(river)
