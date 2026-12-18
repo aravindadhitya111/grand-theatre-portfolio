@@ -1,0 +1,36 @@
+html:has(#reader[open]){overflow:hidden}
+#reader{--page:#fbf5e8;--type:#29221b;--mark:#a03919;--size:21px;width:min(940px,96vw);height:94dvh;max-height:none;max-width:none;padding:0;border:none;background:var(--page);color:var(--type);box-shadow:0 12px 80px #0005}
+#reader.dark{--page:#1c1c19;--type:#f4ead6;--mark:#ffa580;color-scheme:dark}
+#reader[open]{animation:rise .35s ease-out;display:flex;flex-direction:column}
+#reader::backdrop{background:#090806d9;backdrop-filter:blur(8px)}
+.tools{display:flex;align-items:center;padding:6px 3%;position:relative;gap:4px;box-shadow:0 1px #8884}
+.tools button{width:42px;height:42px;font-size:17px;border-radius:50%}
+.tools button:hover,.tools button[aria-pressed=true]{color:var(--page);background:var(--type)}
+.tools button:disabled{opacity:.35}
+#source{margin-right:auto;font-size:14px}
+#source:hover{text-decoration:underline}
+#night,#dismiss{font-size:26px}
+#meter{position:absolute;inset:auto 0 0;background:#f55c27;height:3px;transform-origin:left;transform:scaleX(0)}
+#pages{flex:1;overflow:auto;overscroll-behavior:contain;outline-offset:-3px}
+#book{animation:rise .4s both}
+.print{width:min(86%,680px);margin:0 auto;font:var(--size)/1.72 Georgia,'Iowan Old Style','Times New Roman',serif;overflow-wrap:anywhere}
+.print small{margin:2.6rem 0 1rem;color:var(--mark)}
+.print h2{font:normal clamp(40px,6.1vw,76px)/1.02 Georgia,serif;letter-spacing:-.05em;text-wrap:balance}
+.byline{margin:16px 0 32px;padding-bottom:24px;border-bottom:1px solid #8886;font:italic 18px Georgia,serif}
+.print aside{font:14px/1.6 Arial,sans-serif;color:var(--mark)}
+.print h3{margin:1.75em 0 .65em;letter-spacing:-.025em;font:600 1.18em/1.2 Georgia,serif}
+.print p{margin:0 0 1.1em}
+.print p:first-of-type:first-letter{float:left;color:var(--mark);font:3.4em/.88 Georgia,serif;margin:.08em .09em 0 0}
+#nextbook{display:block;width:min(86%,680px);margin:42px auto 72px;text-align:left;border-top:1px solid #8886;padding-top:24px;color:var(--mark);font:24px Georgia,serif}
+.plate svg{display:block;width:100%;height:clamp(128px,22vh,235px)}
+.plate .drift{animation:drift 5s ease-out both}
+.plate .wheel{transform-box:fill-box;transform-origin:center;animation:rotateReel 4s ease-out}
+.plate .draw{stroke-dasharray:1;animation:pencil 3s ease-in-out both}
+.plate .sun{animation:sunrise 3s ease-out both}
+.plate .train{animation:train 5s ease-in-out both}
+@keyframes train{from{transform:translateX(-430px)}to{transform:translateX(300px)}}
+@keyframes drift{from{transform:translateX(-140px);opacity:.88}to{transform:translateX(110px);opacity:.22}}
+@keyframes rotateReel{from{transform:rotate(-255deg)}}
+@keyframes pencil{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sunrise{from{transform:translateY(90px)}}
+@media(max-width:650px){#reader{width:100%;height:100dvh;margin:0}.tools{padding-top:max(6px,env(safe-area-inset-top))}.tools button{width:36px}.print small{margin-top:28px}.print{width:88%}#source{font-size:12px}}
