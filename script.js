@@ -95,6 +95,9 @@ function updateFilm(){
 document.querySelectorAll('.controls button').forEach((el,i) => {
   el.onclick = () => moveToFilm(current+(i?1:-1))
 })
+document.querySelector('#backstage a[href="#buckets"]').addEventListener('click', () => {
+  requestAnimationFrame(() => moveToFilm(films.indexOf(document.getElementById('buckets'))))
+})
 strip.addEventListener('scroll',updateFilm,{passive:true})
 window.addEventListener('resize',updateFilm)
 updateFilm()
@@ -118,7 +121,7 @@ const reveal = new IntersectionObserver(entries=>{
     reveal.unobserve(el)
   }
 },{threshold:.15})
-document.querySelectorAll('.stats,.timeline,#backstage img,.end').forEach(el=>reveal.observe(el))
+document.querySelectorAll('#monsoon,.stats,.timeline,#backstage img,.end').forEach(el=>reveal.observe(el))
 
 // Keep the original Drive links usable without JavaScript or with a modifier key.
 const player = document.querySelector('#player')

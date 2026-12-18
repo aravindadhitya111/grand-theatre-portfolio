@@ -1,5 +1,5 @@
 # Aravind Adhitya
-[Open portfolio](https://aravindadhitya111.github.io/grand-theatre-portfolio/)
+[Open portfolio](https://aravindadhitya111.github.io/portfolio/)
 
 GitHub Pages serves the root of main. No build step. Edit index.html for films and writing, marketing.html for campaign figures, and both footers for contact links. Layout and motion live in styles.css and script.js.
 
