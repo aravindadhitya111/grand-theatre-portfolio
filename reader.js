@@ -48,7 +48,6 @@
     })
   }
   links.forEach(bind)
-  bind(get('sarja'),3)
   get('nextbook').onclick=()=>{offsets[current]=0;show((current+1)%links.length)}
   function resize(delta){
     const percent=pages.scrollTop/Math.max(1,pages.scrollHeight-pages.clientHeight)
