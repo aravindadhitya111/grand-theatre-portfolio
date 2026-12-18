@@ -285,10 +285,10 @@ html:has(#player[open]){overflow:hidden}
 .valley:before{content:'';background:linear-gradient(180deg,var(--ink),transparent 25%,transparent 75%,#091319),linear-gradient(90deg,#06132070,transparent);z-index:-1}
 .valley blockquote{margin:0;max-width:23ch;font:400 clamp(29px,3.35vw,76px)/1.14 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
 .valley em{display:block;margin-top:.62em;color:#ffbe8e}
-footer.block{background:#091319;color:var(--light);padding-block:6vw 3vw}
+footer.block{background:#ff5826;color:#11110f;padding-block:6vw 3vw}
 footer.block .end{font-size:clamp(42px,10vw,180px);margin:3vw 0}
-.end:hover,.details a:hover{color:#ffae7a}
-footer .row{border-color:#ffffff38;gap:16px;flex-wrap:wrap}
+.end:hover,.details a:hover{color:#351409}
+footer .row{border-color:#11110f66;gap:16px;flex-wrap:wrap}
 .professional .stats{color:#984524}
 .professional .cross{background:#13262a}
 @media(max-width:900px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}.valley{padding-block:150px 70px}.valley img{object-position:70% 50%}}
