@@ -278,16 +278,54 @@ html:has(#player[open]){overflow:hidden}
 @keyframes shower{to{transform:translate(-78px,650px)}}
 /* Soft edge above the mountain ridge. Only the clouds move. */
 .sky{position:absolute;inset:0 0 70%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(black 54%,transparent 100%);-webkit-mask-image:linear-gradient(black 54%,transparent 100%)}
-.sky div{position:absolute;inset:0;background:url("cover.webp?v=14") center top/100% auto no-repeat;animation:cloud-drift 32s ease-in-out -12s infinite alternate paused}
+.sky div{position:absolute;inset:0;background:url("cover.webp?v=14") center top/100% auto no-repeat;animation:cloud-drift 26s ease-in-out -12s infinite alternate paused}
 .hero.breeze .sky div{animation-play-state:running}
 @keyframes cloud-drift{
   from{transform:translateX(-1.9%) scaleX(1.04)}
   to{transform:translateX(1.9%) scaleX(1.04)}
 }
+
+/* Each fixed feathered window follows a valley. Move the original mist
+   inside it, keeping the crest, figure and foreground clear at both extremes.
+   Coordinates below are fractions of the 900 x 450 landscape. */
+.mist{position:absolute;overflow:hidden;pointer-events:none;mask-image:var(--bank);-webkit-mask-image:var(--bank)}
+.mist>div{position:absolute;animation:mist-drift var(--period) ease-in-out var(--delay) infinite alternate paused}
+.hero.breeze .mist>div{animation-play-state:running}
+@keyframes mist-drift{
+  from{transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--dy)))}
+  to{transform:translate(var(--dx),var(--dy))}
+}
+.mist.middle{
+  left:38.88889%;top:50.00000%;width:30.00000%;height:14.44444%;
+  --period:15s;--delay:-6s;--dx:1.22222%;--dy:0.44444%;
+  --bank:radial-gradient(ellipse 18.519% 15.385% at 19.259% 36.923%,black 22%,transparent),
+    radial-gradient(ellipse 17.778% 13.846% at 40.000% 40.000%,black 22%,transparent),
+    radial-gradient(ellipse 17.407% 15.385% at 59.630% 56.923%,black 22%,transparent),
+    radial-gradient(ellipse 18.519% 18.462% at 80.741% 73.846%,black 22%,transparent),
+    radial-gradient(ellipse 7.407% 13.846% at 92.222% 81.538%,black 22%,transparent);
+}
+.mist.middle>div{left:-129.62963%;top:-346.15385%;width:333.33333%;height:692.30769%}
+.mist.low{
+  left:47.77778%;top:58.88889%;width:20.55556%;height:10.00000%;
+  --period:11s;--delay:-3s;--dx:1.00000%;--dy:0.28889%;
+  --bank:radial-gradient(ellipse 16.216% 15.556% at 16.216% 28.889%,black 22%,transparent),
+    radial-gradient(ellipse 21.081% 20.000% at 38.919% 51.111%,black 22%,transparent),
+    radial-gradient(ellipse 21.081% 24.444% at 60.000% 62.222%,black 22%,transparent),
+    radial-gradient(ellipse 20.541% 20.000% at 79.459% 77.778%,black 22%,transparent);
+}
+.mist.low>div{left:-232.43243%;top:-588.88889%;width:486.48649%;height:1000.00000%}
+.mist.east{
+  left:75.55556%;top:58.66667%;width:18.00000%;height:12.66667%;
+  --period:13s;--delay:-8s;--dx:1.11111%;--dy:0.22222%;
+  --bank:radial-gradient(ellipse 22.840% 19.298% at 22.840% 52.632%,black 22%,transparent),
+    radial-gradient(ellipse 28.395% 28.070% at 46.914% 63.158%,black 22%,transparent),
+    radial-gradient(ellipse 27.778% 19.298% at 70.988% 50.877%,black 22%,transparent);
+}
+.mist.east>div{left:-419.75309%;top:-463.15789%;width:555.55556%;height:789.47368%}
 #weather{min-height:40px;padding:0 6px;letter-spacing:inherit;text-transform:uppercase;white-space:nowrap}
 #weather:hover,#weather:focus-visible{color:#ffb179;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:365px){.foot{flex-wrap:wrap;row-gap:6px}.foot svg{display:none}.foot.micro{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.sky{display:none}}
+@media(prefers-reduced-motion:reduce){.sky,.mist{display:none}}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw 2.4vw}
 .shelf .paper{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;align-items:start;gap:14px 10px;padding:0;border:0;font:normal clamp(25px,2.35vw,46px)/1.1 Georgia,serif;letter-spacing:-.04em}
 .shelf .paper:hover,.shelf .paper:focus-visible{color:#99421f}

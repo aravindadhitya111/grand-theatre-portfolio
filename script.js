@@ -186,7 +186,7 @@ function updateWeather(){
   weatherButton.hidden = reduced.matches
   weatherButton.textContent = weatherPaused ? 'Motion off' : 'Motion on'
   weatherButton.setAttribute('aria-pressed',String(!weatherPaused))
-  weatherButton.title = (weatherPaused ? 'Resume' : 'Pause') + ' wind, clouds and rain'
+  weatherButton.title = (weatherPaused ? 'Resume' : 'Pause') + ' wind, clouds, fog and rain'
   for(const scene of scenes){
     scene.play(scene.visible && !weatherPaused && !document.hidden && !reduced.matches)
   }
