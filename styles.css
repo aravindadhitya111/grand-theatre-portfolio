@@ -117,7 +117,7 @@ h1{font-size:min(18vw,13svh)}
 .lens button:hover{background:#ffffff30}
 .lens button[aria-pressed=true],#still{background:var(--light);color:var(--ink)}
 #finder{color:#ffd4aa}
-#focal,#grades,.tools,#camera label{display:flex;align-items:center;justify-content:space-between}
+#focal,#grades,.camera-actions,#camera label{display:flex;align-items:center;justify-content:space-between}
 #camera{width:100%;border-top:1px solid #fff3;margin-top:6px;padding-top:6px}
 #camera label{padding:8px 10px 12px;gap:8px;font-size:11px}
 #camera input{flex:1;min-width:0;accent-color:#ff9557;cursor:pointer}
