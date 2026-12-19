@@ -5,7 +5,7 @@
 <meta name="description" content="Watch short films by Aravind Adhitya, explore his social campaigns in Chennai and read his fiction and character sketches. Based in Paris.">
 <meta name="theme-color" content="#101a1c">
 <meta property="og:image" content="https://aravindadhitya111.github.io/portfolio/cover.webp?v=14">
-<link rel="stylesheet" href="styles.css?v=16"><script defer src="script.js?v=15"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=13"></script></head>
+<link rel="stylesheet" href="styles.css?v=17"><script defer src="script.js?v=17"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=17"></script></head>
 <body>
 <div class="focus" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -16,7 +16,7 @@
   <img src="lens50.webp" alt="" fetchpriority="low">
   <img src="lens85.webp" alt="" fetchpriority="low">
 </div>
-<div class="guides" aria-hidden="true"></div>
+
 <header>
 <a href="#entrance" aria-label="Aravind Adhitya home"><svg class="logo" viewBox="0 0 74 36" fill="currentColor"><path d="M0 35 17 1h9L9 35zm14 0L31 1h9l17 34H47L35.5 11 24 35zm30-34h10l18 34H62z"/></svg></a>
 <nav id="menu"><a href="#work">Films &amp; writing</a><a href="marketing.html">Digital marketing</a><a href="#backstage">About</a><a href="https://www.linkedin.com/in/aravind-adhitya-64a746255" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
@@ -29,12 +29,6 @@
 </div>
 <div class="lens micro">
   <div role="group" aria-label="Simulated camera lens" id="focal"><button aria-pressed="true">35mm</button><button aria-pressed="false">50mm</button><button aria-pressed="false">85mm</button></div>
-  <button id="finder" aria-expanded="false" aria-controls="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9V3h6m8 0h6v6m0 6v6h-6m-8 0H2v-6"/><circle cx="12" cy="12" r="4"/></svg> <span>Viewfinder</span></button>
-  <div id="camera" hidden>
-    <div role="group" aria-label="Colour grade" id="grades"><button aria-pressed="true">Sunset</button><button aria-pressed="false">Blue hour</button><button aria-pressed="false">Noir</button></div>
-    <label>Exposure <input type="range" min="-1.5" max="1.5" value="0" step=".1"><output>0.0 EV</output></label>
-    <div class="camera-actions"><button id="thirds" aria-pressed="false">Grid</button><button id="restore">Reset</button><button id="still">Save still ↓</button></div>
-  </div>
   <span role="status"></span>
 </div>
 <div class="foot micro"><a href="#work"><svg aria-hidden="true"><use href="#arrow"/></svg> Explore work</a><div><i></i> Paris, FR &nbsp; <time></time></div></div>
@@ -63,6 +57,13 @@
 </ul>
 </article>
 <div class="row"><h3 class="morefilms">More films</h3><div class="controls"><button aria-label="Previous film"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button aria-label="Next film"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+<button id="slate" hidden>
+<svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M4 23h56v29H4zM4 32h56M11 41h42M28 42v10"/>
+<path stroke-width="6" d="M12 24l5 7m9-7 5 7m9-7 5 7m9-7 4 7"/>
+<g><path d="M4 14h56v9H4z"/><path stroke-width="6" d="M17 15l-5 7m19-7-5 7m19-7-5 7m18-7-4 7"/></g></svg>
+Pick a short for me</button>
+<span class="micro" id="take" aria-live="polite"></span>
 <div class="timeline" role="group" aria-label="Choose a film"></div>
 <div class="strip" tabindex="0" aria-label="Selected films">
 <article>
@@ -93,7 +94,18 @@
 
 </article>
 </div></section>
-<section class="block" id="library"><h2>Writing</h2><div class="shelf">
+<section class="block" id="library"><h2>Writing</h2>
+<div id="notepad" hidden>
+<div class="leaf">
+<div class="micro">Opening lines <span id="folio"></span></div>
+<div aria-live="polite" aria-atomic="true"><blockquote></blockquote>
+<a id="read-line" aria-haspopup="dialog"></a></div>
+</div>
+<button id="turn"><svg viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M5 52Q26 48 48 51" stroke="#b7401a" pathLength="1"/>
+<g><path d="M45 47l3-12L67 5q2-3 5-1l4 3q2 2 0 5L56 41z" fill="#edac53"/><path d="M48 35l8 6m6-29 10 6M52 37l13-21M45 47l5-3"/></g></svg>
+Turn page →</button></div>
+<div class="shelf">
 <a class="paper" href="https://media.journoportfolio.com/users/400810/uploads/597a1f65-f19b-45dc-a2e7-ce3598725da2.pdf"><span>Eight and a Half</span><small>Film analysis &nbsp; / &nbsp; 6 min</small><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="paper" href="https://media.journoportfolio.com/users/400810/uploads/d3a0e10f-7fdf-43a0-8c80-f6d0a82e4403.pdf"><span>Innocence of Adolescence</span><small>Fiction &nbsp; / &nbsp; 7 min</small><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="paper" href="https://media.journoportfolio.com/users/400810/uploads/aee2f250-6a7b-4802-9c2f-44a658f056d8.pdf"><span>Yashodha and Nandha: Before the Morning Train</span><small>Character sketch &nbsp; / &nbsp; 16 min</small><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -115,6 +127,10 @@
 <p>I’ve travelled north, south, east and west across India. I’m in France now, but the place that changed me most was Ladakh. Some of the roughness of that terrain rubbed off on me. I came back a little tougher, a little more at ease in my own company.</p>
 <p>Give me a train, a window seat and a little rain. Or a café on an old street where I can watch strangers go by. I’m drawn to the stories we pass every day and the feelings we barely admit to ourselves.</p>
 <p>The first person I want to make a film for is me. I want to be sitting in that dark hall, wondering what happens next.</p>
+<button id="ticket" hidden>
+<span><small>From my favourites</small><strong aria-live="polite">Pick tonight’s film</strong></span>
+<span class="stub"><small>Admit one</small><b aria-hidden="true">↻</b></span>
+</button>
 <div class="notes">
 <details><summary>Five films I love</summary>
 <ol><li>Fallen Angels</li><li>Chungking Express</li><li>Into the Wild</li><li>The Shawshank Redemption</li><li>City of God</li></ol></details>

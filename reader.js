@@ -57,6 +57,37 @@
     })
   }
   links.forEach(bind)
+  const pad = get('notepad')
+  if(pad){
+    const fiction = [4,5,6]
+    const read = get('read-line')
+    const line = pad.querySelector('blockquote')
+    let page = 0
+    function turn(){
+      const number = fiction[page]
+      const text = get('piece'+number).content.querySelector('.print p').textContent
+      line.textContent = '“' + text.slice(0,text.indexOf('.')+1) + '”'
+      get('folio').textContent = '0'+(page+1)+' / 03'
+      read.href = links[number-1].href
+      read.textContent = 'Read '+links[number-1].querySelector('span').textContent+' →'
+    }
+    read.onclick = event => {
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      origin = read
+      show(fiction[page]-1)
+    }
+    get('turn').onclick = () => {
+      page = (page+1)%fiction.length
+      turn()
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      pad.querySelector('.leaf').animate([{opacity:0,transform:'perspective(800px) rotateY(-12deg)'},{opacity:1,transform:'none'}],{duration:480})
+      pad.querySelector('svg g').animate([{transform:'translateX(-37px)'},{transform:'translateX(0)'}],{duration:480})
+      pad.querySelector('svg>path').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:480})
+    }
+    turn()
+    pad.hidden = false
+  }
   get('nextbook').onclick=()=>{offsets[current]=0;show((current+1)%links.length)}
   function resize(delta){
     const percent=pages.scrollTop/Math.max(1,pages.scrollHeight-pages.clientHeight)

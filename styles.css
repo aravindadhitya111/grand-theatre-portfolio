@@ -109,26 +109,14 @@ h1{font-size:min(18vw,13svh)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Camera controls */
- .hero img,.guides{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;transition:opacity .42s ease}
-.hero img:not(:first-child),.guides{opacity:0}
-.guides{pointer-events:none;background:linear-gradient(to right,#fff6 1px,transparent 1px) 0 0/33.333% 100%,linear-gradient(#fff6 1px,transparent 1px) 0 0/100% 33.333%}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;transition:opacity .42s ease}
+.hero img:not(:first-child){opacity:0}
 .lens{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:15%;right:var(--pad);background:#100c09c9;border:1px solid #fff5;border-radius:32px;padding:4px;backdrop-filter:blur(12px);max-width:92vw;z-index:1}
 .lens button{padding:10px 12px;border-radius:24px;white-space:nowrap;min-height:38px}
 .lens button:hover{background:#ffffff30}
-.lens button[aria-pressed=true],#still{background:var(--light);color:var(--ink)}
-#finder{color:#ffd4aa}
-#focal,#grades,.camera-actions,#camera label{display:flex;align-items:center;justify-content:space-between}
-#camera{width:100%;border-top:1px solid #fff3;margin-top:6px;padding-top:6px}
-#camera label{padding:8px 10px 12px;gap:8px;font-size:11px}
-#camera input{flex:1;min-width:0;accent-color:#ff9557;cursor:pointer}
-#camera output{white-space:nowrap}
+.lens button[aria-pressed=true]{background:var(--light);color:var(--ink)}
+#focal{display:flex;align-items:center;justify-content:space-between}
 .lens [role=status]:not(:empty){position:absolute;bottom:105%;left:0;background:#111c;padding:6px 12px;border-radius:12px}
-#entrance.finding{min-height:320px;height:100svh}
-#entrance.finding :is(header,.intro,.foot){visibility:hidden;pointer-events:none}
-#entrance.finding:after{opacity:0}
-#entrance.finding .hero{height:100%;translate:none!important}
-#entrance.finding .lens{top:auto;bottom:4%;left:var(--pad);right:auto;flex-wrap:wrap;border-radius:22px;width:min(345px,88vw);animation:rise .3s both}
-.finding .guides.on{opacity:1}
 @media(max-width:1050px){.lens button{padding:8px;font-size:11px}}
 @media(max-width:370px){.lens button{padding:6px;font-size:10px}}
 .progress{position:fixed;inset:0 0 auto;height:3px;z-index:10;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
@@ -321,3 +309,35 @@ footer.block{padding-block:50px 35px}
 footer.block .end{font-size:14vw;margin:32px 0}
 footer .row{margin-top:42px}
 }
+
+/* Film slate, fiction notebook and cinema ticket */
+#slate{color:#ffac79;scroll-margin-top:6vh;margin:24px 12px 0 0;font:italic 20px Georgia,serif}
+#slate svg{width:53px;height:50px;margin-right:12px}
+#slate g{transform-origin:5px 23px;transform:rotate(-13deg);transition:transform .28s}
+#slate:hover g{transform:rotate(-20deg)}
+#slate:hover{color:var(--light)}
+#take{display:inline-block}
+#notepad:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 max(50px,5vw);padding:30px 4vw 30px 7%;border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,transparent 4.9%,#b5412a55 4.9% 5%,transparent 5%),repeating-linear-gradient(#fff9eb 0 31px,#cedbd9 31px 32px);border-left:7px solid #783618;box-shadow:0 3px #d6cbb3,0 6px #fff9eb,0 8px #cdc4ad,0 14px 22px #29160212}
+.leaf{transform-origin:left}
+#notepad .micro,#read-line{color:#943115}
+#folio{margin-left:18px}
+#notepad blockquote{margin:19px 0;max-width:38ch;font:italic clamp(23px,2.4vw,40px)/1.22 Georgia,serif;letter-spacing:-.025em}
+#read-line:hover,#turn:hover{text-decoration:underline;text-underline-offset:4px}
+#turn{white-space:nowrap;font-size:15px}
+#turn svg{display:block;width:85px;height:64px;margin:0 auto 10px}
+#turn svg>path{stroke-dasharray:1}
+#turn g{transition:translate .28s}
+#turn:hover g{translate:0 -4px}
+#ticket:not([hidden]){display:flex;align-items:stretch;width:min(100%,520px);margin-top:42px;background:#ffb179;color:#241810;text-align:left;border-radius:4px;mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat}
+#ticket:hover{transform:rotate(-1deg);background:#ffd197}
+#ticket span{display:grid;align-content:center;gap:10px;padding:20px clamp(19px,2vw,32px)}
+#ticket strong{font:normal clamp(22px,2vw,32px)/1 Georgia,serif;letter-spacing:-.03em}
+#ticket .stub{margin-left:auto;border-left:2px dashed #24181066;text-align:center;white-space:nowrap}
+#ticket b{font:28px/1 Arial}
+@media(max-width:650px){
+#notepad:not([hidden]){display:block;padding:22px 18px 16px 8%}
+#turn{display:block;margin:12px 0 0 auto}
+#turn svg{display:inline-block;width:52px;height:42px;margin:0 10px 0 0}
+#ticket small{font-size:10px}
+}
+#ticket small{margin:0}
