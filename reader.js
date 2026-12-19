@@ -81,7 +81,7 @@
       page = (page+1)%fiction.length
       turn()
       if(matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      pad.querySelector('.leaf').animate([{opacity:0,transform:'perspective(800px) rotateY(-12deg)'},{opacity:1,transform:'none'}],{duration:480})
+      line.animate([{opacity:0,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:480})
       pad.querySelector('svg g').animate([{transform:'translateX(-37px)'},{transform:'translateX(0)'}],{duration:480})
       pad.querySelector('svg>path').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:480})
     }
