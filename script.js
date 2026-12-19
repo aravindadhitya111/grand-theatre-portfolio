@@ -39,28 +39,14 @@ document.querySelectorAll('h2, #marketing article, .paper').forEach(el => observ
 
 const cover = document.querySelector('.hero')
 if (cover) {
-  const frames = [...cover.querySelectorAll('img')]
   const lenses = [...document.querySelectorAll('#focal button')]
-  const status = document.querySelector('.lens [role=status]')
-  let request = 0
-  function select(buttons, index) {
-    buttons.forEach((b,i) => b.setAttribute('aria-pressed', i === index))
-  }
-  async function changeLens(index) {
-    const id = ++request
-    status.textContent = ''
-    try {
-      await frames[index].decode()
-      if (id !== request) return
-      select(lenses,index)
-      // Keep the wide frame behind the dissolves so the background never flashes.
-      frames.forEach((frame,i) => frame.style.opacity = i === 0 || i === index ? 1 : 0)
-    } catch {
-      if (id === request) status.textContent = 'Frame unavailable. Try again.'
-
+  const magnification = [1, 1.42, 2.38]
+  lenses.forEach((button,index) => {
+    button.onclick = () => {
+      lenses.forEach(el => el.setAttribute('aria-pressed',el === button))
+      cover.style.setProperty('--zoom',magnification[index])
     }
-  }
-  lenses.forEach((b,i) => b.onclick = () => changeLens(i))
+  })
 }
 
 const cursor = document.querySelector('.focus')

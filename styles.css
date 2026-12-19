@@ -109,14 +109,19 @@ h1{font-size:min(18vw,13svh)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Camera controls */
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;transition:opacity .42s ease}
-.hero img:not(:first-child){opacity:0}
+/* Lay out at the longest focal length to avoid stretching a viewport-sized texture. */
+.hero{overflow:hidden;--pivot-x:73%;--pivot-y:44%;--align:68%}
+.optics{position:absolute;width:238%;height:238%;left:var(--pivot-x);top:var(--pivot-y);translate:calc(-1 * var(--pivot-x)) calc(-1 * var(--pivot-y));transform-origin:var(--pivot-x) var(--pivot-y);transform:scale(calc(var(--zoom,1) / 2.38));transition:transform 1.15s cubic-bezier(.22,.7,.2,1);container-type:size}
+.landscape{position:absolute;width:max(100cqw,200cqh);aspect-ratio:2;left:var(--align);top:50%;translate:calc(-1 * var(--align)) -50%}
+.landscape img{display:block;width:100%;height:100%}
+/* Higher-resolution inset registered to the 852 × 639 region of the wide shot. */
+.landscape .detail{position:absolute;left:47.9718%;top:18.0383%;width:48.0271%;height:72.0406%;mask-image:radial-gradient(ellipse 50% 50% at center,black 73%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at center,black 73%,transparent 100%)}
+@media(min-aspect-ratio:2/1){.hero{--pivot-y:36%}.landscape{top:34%;translate:calc(-1 * var(--align)) -34%}}
 .lens{display:flex;align-items:center;justify-content:space-between;position:absolute;bottom:15%;right:var(--pad);background:#100c09c9;border:1px solid #fff5;border-radius:32px;padding:4px;backdrop-filter:blur(12px);max-width:92vw;z-index:1}
 .lens button{padding:10px 12px;border-radius:24px;white-space:nowrap;min-height:38px}
 .lens button:hover{background:#ffffff30}
 .lens button[aria-pressed=true]{background:var(--light);color:var(--ink)}
 #focal{display:flex;align-items:center;justify-content:space-between}
-.lens [role=status]:not(:empty){position:absolute;bottom:105%;left:0;background:#111c;padding:6px 12px;border-radius:12px}
 @media(max-width:1050px){.lens button{padding:8px;font-size:11px}}
 @media(max-width:370px){.lens button{padding:6px;font-size:10px}}
 .progress{position:fixed;inset:0 0 auto;height:3px;z-index:10;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
@@ -149,7 +154,7 @@ h1{font-size:min(18vw,13svh)}
 @media(max-aspect-ratio:1/1){
 .lens{top:100px;bottom:auto;left:var(--pad);right:auto}
 
-.hero img{object-position:70% 50%}
+.hero{--pivot-x:73%;--pivot-y:35%;--align:70%}
 }
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.focus{display:none}}
 
