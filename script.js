@@ -178,22 +178,31 @@ if(player && typeof player.showModal === 'function'){
 }
 
 // Only run motion while the corresponding scene can be seen.
-function motion(scene, button, name, play) {
-  let visible = false, paused = false
-  function update(){
-    button.hidden = reduced.matches
-    button.textContent = paused ? '▶' : 'Ⅱ'
-    button.title = (paused ? 'Play ' : 'Pause ') + name
-    button.setAttribute('aria-label', button.title)
-    play(visible && !paused && !document.hidden && !reduced.matches)
+const weatherButton = document.querySelector('#weather')
+const scenes = []
+let weatherPaused = false
+function updateWeather(){
+  if(!weatherButton) return
+  weatherButton.hidden = reduced.matches
+  weatherButton.textContent = weatherPaused ? 'Motion off' : 'Motion on'
+  weatherButton.setAttribute('aria-pressed',String(!weatherPaused))
+  weatherButton.title = (weatherPaused ? 'Resume' : 'Pause') + ' wind, clouds and rain'
+  for(const scene of scenes){
+    scene.play(scene.visible && !weatherPaused && !document.hidden && !reduced.matches)
   }
-  button.onclick = () => { paused = !paused; update() }
-  reduced.addEventListener('change',update)
-  document.addEventListener('visibilitychange',update)
+}
+if(weatherButton){
+  weatherButton.onclick = () => { weatherPaused = !weatherPaused; updateWeather() }
+  reduced.addEventListener('change',updateWeather)
+  document.addEventListener('visibilitychange',updateWeather)
+}
+function motion(element,play){
+  const scene = {visible:false,play}
+  scenes.push(scene)
   new IntersectionObserver(([entry])=>{
-    visible = entry.isIntersecting
-    update()
-  }).observe(scene)
+    scene.visible = entry.isIntersecting
+    updateWeather()
+  }).observe(element)
 }
 
 const monsoon=document.getElementById('monsoon')
@@ -221,7 +230,7 @@ if(monsoon){
     rain.append(layer)
   }
   monsoon.prepend(rain)
-  motion(monsoon,monsoon.querySelector('.weather-switch'),'rain',on=>{
+  motion(monsoon,on=>{
     monsoon.classList.toggle('wet',on)
     rain.style.display = reduced.matches ? 'none' : ''
   })
@@ -276,7 +285,8 @@ if(wind){
     }
     raf=requestAnimationFrame(tick)
   }
-  motion(cover,document.querySelector('.lens .weather-switch'),'wind',on=>{
+  motion(cover,on=>{
+    cover.classList.toggle('breeze',on)
     cancelAnimationFrame(raf)
     wind.hidden=reduced.matches
     if(on) raf=requestAnimationFrame(tick)

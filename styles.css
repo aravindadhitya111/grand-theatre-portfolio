@@ -276,20 +276,18 @@ html:has(#player[open]){overflow:hidden}
 .rain g{animation:shower var(--speed) linear infinite paused}
 .wet .rain g{animation-play-state:running}
 @keyframes shower{to{transform:translate(-78px,650px)}}
-.weather-switch{border:1px solid #fff5;border-radius:50%;width:38px;height:38px;font:14px Arial;background:#101a1c88;color:#fff}
-.weather-switch:hover{background:#101a1c}
-.lens .weather-switch{padding:0;margin-left:4px}
-#monsoon .weather-switch{position:absolute;z-index:3;right:14px;bottom:14px}
-.stills{padding:0 var(--pad) 4vw;display:grid;grid-template-columns:1fr 1.48fr;gap:3vw}
-.stills figure{margin:0}
-.stills figure div{overflow:hidden;background:#192628;aspect-ratio:1.04}
-.stills figure+figure div{aspect-ratio:1.5392}
-.stills img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 31%;filter:brightness(.98) contrast(1.09) saturate(.88);transform:scale(1.025) rotate(-.5deg)}
-.stills figure:first-child div{position:relative}
-.stills figure:first-child div:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 32% 40%,transparent 25%,#06151755 97%);pointer-events:none}
-.stills figure+figure img{transform-origin:53% 0;transform:scale(1.39) rotate(-.9deg);filter:brightness(1.21) contrast(1.03) saturate(.92) sepia(.09)}
-.stills figcaption{padding:14px 0;color:#ffb179}
-@media(max-width:680px){.stills{grid-template-columns:1fr;gap:18px;padding-top:30px}}
+/* Soft edge above the mountain ridge. Only the clouds move. */
+.sky{position:absolute;inset:0 0 70%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(black 54%,transparent 100%);-webkit-mask-image:linear-gradient(black 54%,transparent 100%)}
+.sky div{position:absolute;inset:0;background:url("cover.webp?v=14") center top/100% auto no-repeat;animation:cloud-drift 32s ease-in-out -12s infinite alternate paused}
+.hero.breeze .sky div{animation-play-state:running}
+@keyframes cloud-drift{
+  from{transform:translateX(-1.9%) scaleX(1.04)}
+  to{transform:translateX(1.9%) scaleX(1.04)}
+}
+#weather{min-height:40px;padding:0 6px;letter-spacing:inherit;text-transform:uppercase;white-space:nowrap}
+#weather:hover,#weather:focus-visible{color:#ffb179;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:365px){.foot{flex-wrap:wrap;row-gap:6px}.foot svg{display:none}.foot.micro{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw 2.4vw}
 .shelf .paper{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;align-items:start;gap:14px 10px;padding:0;border:0;font:normal clamp(25px,2.35vw,46px)/1.1 Georgia,serif;letter-spacing:-.04em}
 .shelf .paper:hover,.shelf .paper:focus-visible{color:#99421f}
