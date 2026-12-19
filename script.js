@@ -177,31 +177,110 @@ if(player && typeof player.showModal === 'function'){
   })
 }
 
-// A single passing shower over the film introduction.
+// Only run motion while the corresponding scene can be seen.
+function motion(scene, button, name, play) {
+  let visible = false, paused = false
+  function update(){
+    button.hidden = reduced.matches
+    button.textContent = paused ? '▶' : 'Ⅱ'
+    button.title = (paused ? 'Play ' : 'Pause ') + name
+    button.setAttribute('aria-label', button.title)
+    play(visible && !paused && !document.hidden && !reduced.matches)
+  }
+  button.onclick = () => { paused = !paused; update() }
+  reduced.addEventListener('change',update)
+  document.addEventListener('visibilitychange',update)
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting
+    update()
+  }).observe(scene)
+}
+
 const monsoon=document.getElementById('monsoon')
-if(monsoon && !reduced.matches){
-  const ns='http://www.w3.org/2000/svg'
-  const rain=document.createElementNS(ns,'svg')
+if(monsoon){
+  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg',tag)
+  const rain = svg('svg')
   rain.setAttribute('class','rain')
   rain.setAttribute('aria-hidden','true')
   rain.setAttribute('viewBox','0 0 1200 650')
   rain.setAttribute('preserveAspectRatio','none')
-  rain.style.overflow='visible'
-  for(let i=0;i<115;i++){
-    const drop=document.createElementNS(ns,'path')
-    drop.setAttribute('d','M'+Math.random()*1200+' '+(Math.random()*950-150)+'l-2 17')
-    drop.setAttribute('stroke','#cde9d9')
-    drop.setAttribute('opacity',Math.random()*.55)
-    rain.append(drop)
+  // Two matching tiles per depth, offset by exactly one rainfall cycle.
+  for(const [speed,length,count,alpha] of [[2.3,12,105,.29],[1.45,22,65,.48]]){
+    const layer = svg('g')
+    layer.style.setProperty('--speed',speed+'s')
+    let d=''
+    for(let i=0;i<count;i++){
+      const x=Math.floor(Math.random()*1400)-100, y=Math.floor(Math.random()*650)
+      for(const row of [-2,-1,0]) d+='M'+(x-row*78)+' '+(y+650*row)+'l'+(-length*.12)+' '+length
+    }
+    const drops=svg('path')
+    drops.setAttribute('d',d)
+    drops.setAttribute('stroke','#cde9d9')
+    drops.setAttribute('opacity',alpha)
+    layer.append(drops)
+    rain.append(layer)
   }
   monsoon.prepend(rain)
-  const weather=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){
-      monsoon.classList.add('wet')
-      weather.disconnect()
+  motion(monsoon,monsoon.querySelector('.weather-switch'),'rain',on=>{
+    monsoon.classList.toggle('wet',on)
+    rain.style.display = reduced.matches ? 'none' : ''
+  })
+}
+
+// Fine, backlit grass rooted along the ridge in the same coordinates as the zoom.
+const wind=document.getElementById('wind')
+if(wind){
+  const ctx=wind.getContext('2d')
+  ctx.scale(4,4)
+  ctx.translate(-360,-288)
+  const grasses=[]
+  const random=Math.random
+  for(const [cx,cy,height,width] of [[407,392,44,31],[475,378,35,39],[533,362,31,34],[573,355,43,21],[604,353,24,11],[696,354,24,13],[731,353,41,20],[773,351,26,22],[814,333,49,22],[861,328,32,14]]){
+    for(let n=0;n<38;n++){
+      const x=cx+(random()-.5)*width*2
+      grasses.push({x,y:cy+random()*11-(x-cx)*.15,h:height*(.18+.82*random()),tilt:random()*.76-.28,phase:random()*6,seed:n<9,colour:random()<.18?'#f08c3d99':'#241009c9'})
     }
-  },{threshold:.12})
-  weather.observe(monsoon)
+  }
+  let raf, last=0, time=0
+  function draw(){
+    ctx.clearRect(360,288,540,162)
+    for(const g of grasses){
+      const {x,y,h,tilt,phase}=g
+      const gust=Math.sin(time*1.9-x*.034)+.42*Math.sin(time*3.1-x*.061)
+      const lean=tilt+.47+.24*gust+.07*Math.sin(time*4+phase)
+      const dx=h*lean, dy=-h/Math.sqrt(1+lean*lean)
+      ctx.fillStyle=g.colour
+      ctx.beginPath()
+      ctx.moveTo(x-.6,y)
+      ctx.quadraticCurveTo(x+dx*.23-.4,y+dy*.82,x+dx,y+dy)
+      ctx.quadraticCurveTo(x+dx*.23+.5,y+dy*.82,x+.6,y)
+      ctx.fill()
+      if(!g.seed) continue
+      const a=Math.atan2(dy*.22,dx*.8)
+      ctx.save()
+      ctx.translate(x+dx,y+dy)
+      ctx.rotate(a)
+      for(let j=0;j<7;j++){
+        ctx.beginPath()
+        ctx.ellipse(-j*1.2,j%2?.54:-.54,1.7,.32,j%2?.35:-.35,0,Math.PI*2)
+        ctx.fill()
+      }
+      ctx.restore()
+    }
+  }
+  function tick(now){
+    if(now-last>=33){
+      time+=Math.min(.065,(now-last)/1000)
+      draw()
+      last=now
+    }
+    raf=requestAnimationFrame(tick)
+  }
+  motion(cover,document.querySelector('.lens .weather-switch'),'wind',on=>{
+    cancelAnimationFrame(raf)
+    wind.hidden=reduced.matches
+    if(on) raf=requestAnimationFrame(tick)
+  })
 }
 const river=document.querySelector('.valley blockquote')
 if(river) observer.observe(river)
