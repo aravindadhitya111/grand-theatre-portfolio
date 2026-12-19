@@ -5,13 +5,18 @@
 <meta name="description" content="Watch short films by Aravind Adhitya, explore his social campaigns in Chennai and read his fiction and character sketches. Based in Paris.">
 <meta name="theme-color" content="#101a1c">
 <meta property="og:image" content="https://aravindadhitya111.github.io/portfolio/cover.webp?v=14">
-<link rel="stylesheet" href="styles.css?v=14"><script defer src="script.js?v=13"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=13"></script></head>
+<link rel="stylesheet" href="styles.css?v=15"><script defer src="script.js?v=15"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=13"></script></head>
 <body>
 <div class="focus" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
 <main>
 <section id="entrance">
-<img class="hero" src="cover.webp?v=14" alt="" fetchpriority="high">
+<div class="hero" aria-hidden="true">
+  <img src="cover.webp?v=14" alt="" fetchpriority="high">
+  <img src="lens50.webp" alt="" fetchpriority="low">
+  <img src="lens85.webp" alt="" fetchpriority="low">
+</div>
+<div class="guides" aria-hidden="true"></div>
 <header>
 <a href="#entrance" aria-label="Aravind Adhitya home"><svg class="logo" viewBox="0 0 74 36" fill="currentColor"><path d="M0 35 17 1h9L9 35zm14 0L31 1h9l17 34H47L35.5 11 24 35zm30-34h10l18 34H62z"/></svg></a>
 <nav id="menu"><a href="#work">Films &amp; writing</a><a href="marketing.html">Digital marketing</a><a href="#backstage">About</a><a href="https://www.linkedin.com/in/aravind-adhitya-64a746255" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
@@ -22,7 +27,16 @@
 <p>Filmmaker, writer &amp; digital marketer</p>
 <a class="play" href="https://drive.google.com/file/d/18Zda6qz7_jq5C-xPJsUC2_9Rd0AFkQ7W/view?usp=drive_link"><b>▶</b> Watch showreel</a>
 </div>
-<div class="lens micro" role="group" aria-label="Simulated camera lens"><button aria-pressed="true">35mm</button><button aria-pressed="false">50mm</button><button aria-pressed="false">85mm</button></div>
+<div class="lens micro">
+  <div role="group" aria-label="Simulated camera lens" id="focal"><button aria-pressed="true">35mm</button><button aria-pressed="false">50mm</button><button aria-pressed="false">85mm</button></div>
+  <button id="finder" aria-expanded="false" aria-controls="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9V3h6m8 0h6v6m0 6v6h-6m-8 0H2v-6"/><circle cx="12" cy="12" r="4"/></svg> <span>Viewfinder</span></button>
+  <div id="camera" hidden>
+    <div role="group" aria-label="Colour grade" id="grades"><button aria-pressed="true">Sunset</button><button aria-pressed="false">Blue hour</button><button aria-pressed="false">Noir</button></div>
+    <label>Exposure <input type="range" min="-1.5" max="1.5" value="0" step=".1"><output>0.0 EV</output></label>
+    <div class="tools"><button id="thirds" aria-pressed="false">Grid</button><button id="restore">Reset</button><button id="still">Save still ↓</button></div>
+  </div>
+  <span role="status"></span>
+</div>
 <div class="foot micro"><a href="#work"><svg aria-hidden="true"><use href="#arrow"/></svg> Explore work</a><div><i></i> Paris, FR &nbsp; <time></time></div></div>
 </section>
 <div class="paths" id="work" role="navigation" aria-label="Portfolio sections">

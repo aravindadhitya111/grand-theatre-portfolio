@@ -37,16 +37,95 @@ const observer = new IntersectionObserver(entries => {
 })
 document.querySelectorAll('h2, #marketing article, .paper').forEach(el => observer.observe(el))
 
-// Simulate lens changes around the subject.
 const cover = document.querySelector('.hero')
-const lenses = [...document.querySelectorAll('.lens button')]
-lenses.forEach((button,index) => {
-  button.onclick = () => {
-    lenses.forEach(el => el.setAttribute('aria-pressed',el===button))
-    cover.style.animation = 'none'
-    cover.style.setProperty('--zoom',[1,1.42,2.38][index])
+if (cover) {
+  const entrance = cover.parentElement
+  const frames = [...cover.querySelectorAll('img')]
+  const lenses = [...document.querySelectorAll('#focal button')]
+  const grades = [...document.querySelectorAll('#grades button')]
+  const finder = document.querySelector('#finder')
+  const panel = document.querySelector('#camera')
+  const exposure = panel.querySelector('input')
+  const grid = panel.querySelector('#thirds')
+  const save = panel.querySelector('#still')
+  const status = document.querySelector('.lens [role=status]')
+  let selected = 0, request = 0
+  function select(buttons, index) {
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed', i === index))
   }
-})
+  async function changeLens(index) {
+    const id = ++request
+    status.textContent = ''
+    save.disabled = true
+    try {
+      await frames[index].decode()
+      if (id !== request) return
+      selected = index
+      select(lenses,index)
+      // Keep the wide frame behind the dissolves so the background never flashes.
+      frames.forEach((frame,i) => frame.style.opacity = i === 0 || i === index ? 1 : 0)
+    } catch {
+      if (id === request) status.textContent = 'Frame unavailable. Try again.'
+    } finally {
+      if (id === request) save.disabled = false
+    }
+  }
+  lenses.forEach((b,i) => b.onclick = () => changeLens(i))
+  function view(open) {
+    entrance.classList.toggle('finding',open)
+    panel.hidden = !open
+    finder.setAttribute('aria-expanded', open)
+    finder.querySelector('span').textContent = open ? 'Exit' : 'Viewfinder'
+    if (open) entrance.scrollIntoView({block:'start'})
+  }
+  finder.onclick = () => view(panel.hidden)
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]')) {
+      const active = entrance.contains(document.activeElement)
+      view(false)
+      if (active) finder.focus()
+    }
+  })
+  const looks = ['', 'grayscale(.4) hue-rotate(190deg) saturate(.72)', 'grayscale(1) contrast(1.16)']
+  let grade = 0
+  function develop(index) {
+    grade = index
+    select(grades,index)
+    const ev = Number(exposure.value)
+    panel.querySelector('output').value = (ev > 0 ? '+' : '') + ev.toFixed(1) + ' EV'
+    cover.style.filter = !index && !ev ? 'none' : (looks[index] + ' brightness(' + 2 ** ev + ')').trim()
+  }
+  grades.forEach((b,i) => b.onclick = () => develop(i))
+  exposure.oninput = () => develop(grade)
+  grid.onclick = () => grid.setAttribute('aria-pressed', entrance.querySelector('.guides').classList.toggle('on'))
+  panel.querySelector('#restore').onclick = () => {
+    exposure.value = 0
+    develop(0)
+    changeLens(0)
+    if (grid.getAttribute('aria-pressed') === 'true') grid.click()
+  }
+  save.onclick = () => {
+    const frame = frames[selected]
+    const canvas = document.createElement('canvas')
+    canvas.width = frame.naturalWidth
+    canvas.height = frame.naturalHeight
+    const ctx = canvas.getContext('2d')
+    try {
+      if (!canvas.width || !ctx) throw Error()
+      // Use native CSS filter rendering on the full frame without the interface.
+      if (!('filter' in ctx) && cover.style.filter && cover.style.filter !== 'none') throw Error()
+      ctx.filter = cover.style.filter || 'none'
+      ctx.drawImage(frame,0,0)
+      const link = document.createElement('a')
+      link.download = 'Aravind-Adhitya-' + lenses[selected].textContent + '.jpg'
+      link.href = canvas.toDataURL('image/jpeg',.95)
+      link.click()
+      status.textContent = ''
+    } catch {
+      status.textContent = 'Try saving this still in Chrome.'
+    }
+  }
+}
 
 const cursor = document.querySelector('.focus')
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)')
