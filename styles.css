@@ -346,3 +346,17 @@ footer .row{margin-top:42px}
 #ticket small{font-size:10px}
 }
 #ticket small{margin:0}
+
+/* Film titles stay readable on narrow screens and on the ticket stub. */
+#featureTitle{font-size:min(5.5vw,120px);letter-spacing:-.045em}
+#movie,.strip h3,.art span,#take,.notes li,#ticket[aria-label] strong{text-transform:uppercase}
+#ticket[aria-label] strong{font-size:clamp(17px,1.55vw,24px);overflow-wrap:anywhere;line-height:1.12}
+#ticket span{min-width:0}
+#ticket .stub{flex-shrink:0}
+@media(max-width:850px){#featureTitle{font-size:min(10.3vw,80px)}}
+@media(max-width:500px){
+#ticket .stub{padding:14px 12px;writing-mode:vertical-rl}
+#ticket .stub b{writing-mode:horizontal-tb}
+.notes li{font-size:clamp(15px,4.4vw,18px)}
+#movie{font-size:18px}
+}
